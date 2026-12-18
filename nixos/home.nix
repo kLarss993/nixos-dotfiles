@@ -5,9 +5,8 @@
   home.homeDirectory = "/home/neklarss";
   home.stateVersion = "26.11";
 
-  # Спільні аліаси для Bash і Fish
   home.shellAliases = {
-    nrs = "sudo nixos-rebuild switch -I nixos-config=/etc/nixos/configuration.nix";
+    nrs = "sudo nixos-rebuild switch --flake /home/neklarss/nixos#neklarss";
   };
 
   programs.bash = {
@@ -17,6 +16,7 @@
     '';
   };
 
+ # fish config
  programs.fish = {
     enable = true;
     functions = {
@@ -37,6 +37,7 @@
     '';
   }; 
   
+  # kitty config
   programs.kitty = {
     enable = true;
     settings = {
@@ -46,6 +47,12 @@
       background_opacity = 0.5;
     };
   };
+
+  # firefox config
+
+  # file manager config
+  
+  # app menu config
 
   home.packages = with pkgs; [
     bat
