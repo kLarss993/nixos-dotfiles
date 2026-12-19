@@ -10,7 +10,7 @@
 | --- | --- |
 | `nixos/flake.nix` | Flake з автоматично зібраною конфігурацією `neklarss`: `nixpkgs` з гілки `nixos-unstable` + home-manager. |
 | `nixos/flake.lock` | Зафіксовані версії input-ів flake. |
-| `nixos/configuration.nix` | Системна конфігурація: systemd-boot, NetworkManager, Niri, SDDM, Fish, NM-applet, системні пакети, час Europe/Kyiv та локалі en_US/uk_UA. |
+| `nixos/configuration.nix` | Системна конфігурація: systemd-boot, NetworkManager, Niri, SDDM, Fish, NM-applet, системні пакети (`yazi`, `btop`, `fastfetch` та ін.), час Europe/Kyiv та локалі en_US/uk_UA. |
 | `nixos/home.nix` | home-manager: аліас `nrs`, промпти для Bash і Fish, змінні для Firefox (Wayland), налаштування Firefox/Kitty/Fastfetch, користувацькі пакети. |
 | `nixos/hardware-configuration.nix` | Конфігурація обладнання. Генерується локально й не відстежується Git (див. `.gitignore`). |
 | `niri/config.kdl` | Конфігурація тайлінг-WM Niri: гарячі клавіші, правила для вікон, шпалери та розкладка US/UA. |
@@ -30,8 +30,10 @@ sudo nixos-generate-config --show-hardware-config > nixos/hardware-configuration
 
 `hardware-configuration.nix` є специфічним для конкретної машини, тому його не
 зберігають у репозиторії. На вже встановленій системі можна просто скопіювати
-наявний файл із `/etc/nixos/`. Також перевірте ім'я користувача у `configuration.nix`
-і `home.nix` — у конфігурації використовується `neklarss`.
+наявний файл із `/etc/nixos/` (або з `~/nixos/`). Репозиторій є дзеркалом робочої
+конфігурації `~/nixos`: єдина свідома відмінність — шляхи до CSS у `nixos/home.nix`
+вказують на корінь репозиторію. Також перевірте ім'я користувача у
+`configuration.nix` і `home.nix` — у конфігурації використовується `neklarss`.
 
 ### 2. Збірка системи
 

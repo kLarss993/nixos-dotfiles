@@ -25,7 +25,7 @@
   documentation.nixos.enable = false;
 
   # Desktop session extras
-  programs.nm-applet.enable = true;
+  programs.nm-applet.enable = true;  
   programs.niri.enable = true;
   programs.fish.enable = true;
 
@@ -40,16 +40,16 @@
     git
     ripgrep
     lazygit
-    gcc
-    nodejs
     telegram-desktop
     opencode
     fuzzel
     xwayland-satellite
     lunar-client
     swaybg
-    thunar
+    yazi
+    btop
     tree
+    fastfetch
   ];
 
   # Keep a working PAM stack for xscreensaver. dwm does not start a screen
