@@ -26,7 +26,6 @@
 
   # Desktop session extras
   programs.nm-applet.enable = true;
-  programs.firefox.enable = true;  
   programs.niri.enable = true;
   programs.fish.enable = true;
 

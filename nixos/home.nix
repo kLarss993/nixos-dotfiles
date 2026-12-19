@@ -48,8 +48,6 @@
     };
   };
 
-  # firefox config
-
   # file manager config
   
   # app menu config
