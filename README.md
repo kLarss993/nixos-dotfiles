@@ -11,7 +11,7 @@
 | `nixos/flake.nix` | Flake з автоматично зібраною конфігурацією `neklarss`: `nixpkgs` з гілки `nixos-unstable` + home-manager. |
 | `nixos/flake.lock` | Зафіксовані версії input-ів flake. |
 | `nixos/configuration.nix` | Системна конфігурація: systemd-boot, NetworkManager, Niri, SDDM, Fish, NM-applet, системні пакети, час Europe/Kyiv та локалі en_US/uk_UA. |
-| `nixos/home.nix` | home-manager: аліас `nrs`, промпти для Bash і Fish, налаштування Kitty, користувацькі пакети. |
+| `nixos/home.nix` | home-manager: аліас `nrs`, промпти для Bash і Fish, змінні для Firefox (Wayland), налаштування Firefox/Kitty/Fastfetch, користувацькі пакети. |
 | `nixos/hardware-configuration.nix` | Конфігурація обладнання. Генерується локально й не відстежується Git (див. `.gitignore`). |
 | `niri/config.kdl` | Конфігурація тайлінг-WM Niri: гарячі клавіші, правила для вікон, шпалери та розкладка US/UA. |
 | `firefox/` | Конфігурація Firefox: `user.js` (преференції), `userChrome.css` і `userContent.css` (прозора панель зі вбудованими шпалерами). |
@@ -82,9 +82,12 @@ cp firefox/userChrome.css firefox/userContent.css ~/.config/mozilla/firefox/defa
 cp firefox/user.js ~/.config/mozilla/firefox/default/user.js
 ```
 
-`user.js` генерується home-manager з налаштувань у `nixos/home.nix`, а CSS-файли
-створені скриптом `~/firefox-transparent-toolbar/embed-wallpaper.py` і містять
-шпалеру в base64. Після зміни шпалери перегенеруйте CSS і скопіюйте їх знову.
+Налаштування Firefox (преференції та шляхи до CSS) лежать у `nixos/home.nix`
+у блоці `programs.firefox`; у цій копії шляхи до CSS скориговані на `../firefox/`,
+бо файли лежать у корені репозиторію. `user.js` генерується home-manager, а
+CSS-файли створені скриптом `~/firefox-transparent-toolbar/embed-wallpaper.py`
+і містять шпалеру в base64. Після зміни шпалери перегенеруйте CSS і скопіюйте
+їх знову.
 
 ## Ліцензія
 
