@@ -13,6 +13,7 @@
 | `nixos/configuration.nix` | Системна конфігурація: systemd-boot, NetworkManager, Niri, SDDM, Fish, NM-applet, системні пакети, час Europe/Kyiv та локалі en_US/uk_UA. |
 | `nixos/home.nix` | home-manager: аліас `nrs`, промпти для Bash і Fish, налаштування Kitty, користувацькі пакети. |
 | `nixos/hardware-configuration.nix` | Конфігурація обладнання. Генерується локально й не відстежується Git (див. `.gitignore`). |
+| `niri/config.kdl` | Конфігурація тайлінг-WM Niri: гарячі клавіші, правила для вікон, шпалери та розкладка US/UA. |
 | `nvim/` | Конфігурація Neovim на базі [LazyVim](https://lazyvim.org/) з темо Tokyo Night (прозорий фон). |
 
 ## Використання
@@ -54,6 +55,21 @@ nvim
 ```
 
 При першому запусті LazyVim встановить плагіни з `lazy-lock.json` автоматично.
+
+### 4. Niri
+
+```sh
+mkdir -p ~/.config/niri
+cp niri/config.kdl ~/.config/niri/config.kdl
+```
+
+Конфіг містить шлях до шпалер у `~/Downloads` — на іншій машині його варто
+змінити на свій. Після редагування перевірте синтаксис і перезавантажте Niri:
+
+```sh
+niri --check
+niri msg action reload-config
+```
 
 ## Ліцензія
 
