@@ -14,6 +14,8 @@
 | `nixos/home.nix` | home-manager: аліас `nrs`, промпти для Bash і Fish, налаштування Kitty, користувацькі пакети. |
 | `nixos/hardware-configuration.nix` | Конфігурація обладнання. Генерується локально й не відстежується Git (див. `.gitignore`). |
 | `niri/config.kdl` | Конфігурація тайлінг-WM Niri: гарячі клавіші, правила для вікон, шпалери та розкладка US/UA. |
+| `firefox/` | Конфігурація Firefox: `user.js` (преференції), `userChrome.css` і `userContent.css` (прозора панель зі вбудованими шпалерами). |
+| `wallpapers/` | Шпалери `wallhaven-96g2p8_1920x1080.png`, які використовують Niri та Firefox. |
 | `nvim/` | Конфігурація Neovim на базі [LazyVim](https://lazyvim.org/) з темо Tokyo Night (прозорий фон). |
 
 ## Використання
@@ -61,6 +63,7 @@ nvim
 ```sh
 mkdir -p ~/.config/niri
 cp niri/config.kdl ~/.config/niri/config.kdl
+cp wallpapers/wallhaven-96g2p8_1920x1080.png ~/Downloads/
 ```
 
 Конфіг містить шлях до шпалер у `~/Downloads` — на іншій машині його варто
@@ -70,6 +73,18 @@ cp niri/config.kdl ~/.config/niri/config.kdl
 niri --check
 niri msg action reload-config
 ```
+
+### 5. Firefox
+
+```sh
+mkdir -p ~/.config/mozilla/firefox/default/chrome
+cp firefox/userChrome.css firefox/userContent.css ~/.config/mozilla/firefox/default/chrome/
+cp firefox/user.js ~/.config/mozilla/firefox/default/user.js
+```
+
+`user.js` генерується home-manager з налаштувань у `nixos/home.nix`, а CSS-файли
+створені скриптом `~/firefox-transparent-toolbar/embed-wallpaper.py` і містять
+шпалеру в base64. Після зміни шпалери перегенеруйте CSS і скопіюйте їх знову.
 
 ## Ліцензія
 
